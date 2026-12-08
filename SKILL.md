@@ -52,7 +52,7 @@ Models: Claude (latest Opus) or Codex (`gpt-6-astra`), as the table says. Codex 
 | 4. `review-1` | Claude | `xhigh` |
 | 4. `fix-1` | Claude | `high` |
 | 4. `review-2` | Codex | `high` |
-| 4. `fix-2` | Codex | `high` |
+| 4. `fix-2` | Claude | `high` |
 | 4. `review-3` | Claude | `high` |
 | 4. `fix-3` | Claude | `high` |
 | 5. `shots-check` | Codex | `medium` |
@@ -92,7 +92,7 @@ Write it to the plan file (Problem, Current behavior). Agents read the task thro
 
 ## 2. Grill (with the user)
 
-Follow the `grill-me` skill. Reuse what you learned in stage 1. Do not read the same code again.
+Follow the `grill-me` skill. Reuse what you learned in stage 1. Read only code that stage 1 did not cover.
 
 Also write 2–6 acceptance stories in business words: who does what and what they see. The implementation must make each story true.
 
