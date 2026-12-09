@@ -67,6 +67,28 @@ Models: Claude (latest Opus) or Codex (`gpt-6-astra`), as the table says. Codex 
 
 **Permission**: running this skill allows one commit, push, and PR for this task. Later changes need an explicit "commit" from the user.
 
+**Explaining to the user** (every stage, every answer)
+
+- Start with what staff or parents see: the screen, the error, the missing data. Then the effect.
+  The code reason comes last, in one sentence.
+- Tell it as one small family story with roles people can picture: "a dad", "the brother's
+  profile", "its duplicate", "the sister". No made-up names, no abbreviations (ptk, pntk),
+  no letters (carer A/B), no code names inside the story.
+- One short paragraph per idea. No labels like "case 3" or "option B" without the words.
+- Answer a question first, in 1–2 sentences: yes or no, or the fact. Details only when asked.
+- Text in the terminal only: no artifacts or pages. No diagram unless the user asks.
+
+Example:
+
+```text
+A dad is the second carer of two kids, a brother and a sister. The brother also has a
+duplicate profile. Staff try to merge the duplicate into the brother's profile and see
+an error, so they can't.
+
+The block exists because the merge moves the dad's documents to the profile that stays.
+The sister uses the same dad record, so she would lose his documents.
+```
+
 ## 0. Start or resume
 
 - Load the terminal skill (see Agents in AGENTS.md). If there is none, say that you are not inside herdr or herdr-app
@@ -80,13 +102,13 @@ Models: Claude (latest Opus) or Codex (`gpt-6-astra`), as the table says. Codex 
 
 ## 1. Explain (with the user)
 
-Read the related code yourself. Then show in the terminal:
+Read the related code yourself. Then explain in the terminal, following "Explaining to the user":
 
-- how it works now, with `file:line` for each claim
-- what is wrong (bug) or what is asked (feature)
-- what the change will touch
+1. The story: what staff or parents do and see today.
+2. What is wrong (bug) or what is asked (feature), as the end of the same story.
+3. What the change will touch, in 1–3 lines.
 
-Use about 25 lines at most and one ascii diagram. No mermaid in the terminal. No details the user did not ask for. The user may call `show-me` for more.
+About 15 lines. The user may call `show-me` for more.
 
 Write it to the plan file (Problem, Current behavior). Agents read the task through the plan file only, so put every fact from the task they need there. If the change can affect how pages look, start `shots-base` (see "Screenshot base") now and do not wait for it. Wait for the user and answer their questions briefly. Go to stage 2 when they are ready.
 
